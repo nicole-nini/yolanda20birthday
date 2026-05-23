@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Mysterious Letter for Yolanda 🌸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+TC:wght=300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pinkLight: '#FFF0F2',
+                            pinkMedium: '#F4C2C2',
+                            pinkDark: '#D17A8C',
+                            greenLight: '#EAF4EC',
+                            greenMedium: '#B6D7A8',
+                            greenDark: '#557A46',
+                            textDark: '#2C3E2B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAF8F5; background-image: radial-gradient(#EAF4EC 1px, transparent 1px); background-size: 24px 24px; }
+        .envelope-wrapper { perspective: 1000px; }
+        .envelope { position: relative; background: #B6D7A8; box-shadow: 0 20px 45px rgba(85, 122, 70, 0.15); transition: transform 0.5s ease; }
+        .flap { position: absolute; top: 0; left: 0; width: 100%; height: 50%; background: #9DBF91; clip-path: polygon(0 0, 50% 100%, 100% 0); transform-origin: top; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3; }
+        .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .pocket { position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: #B6D7A8; z-index: 3; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+        .pocket::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: #A3C795; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+        .letter { position: absolute; bottom: 5px; left: 5%; width: 90%; height: 85%; background: #FFF0F2; border-radius: 4px; z-index: 2; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .envelope.open .letter { transform: translateY(-52%); z-index: 4; }
+    </style>
+</head>
+<body class="font-sans text-brand-textDark flex flex-col min-h-screen justify-between">
+    <main class="flex-grow container mx-auto px-4 py-8 flex flex-col items-center justify-center">
+        <div id="envelope-section" class="w-full max-w-lg mx-auto text-center py-6">
+            <div class="inline-block px-4 py-1.5 bg-brand-pinkLight text-brand-pinkDark rounded-full text-xs font-semibold tracking-wider mb-5 border border-brand-pinkMedium">🌸 YOLANDA'S MYSTERIOUS ENVELOPE</div>
+            <h1 class="font-serif text-3xl md:text-4xl text-brand-greenDark font-bold mb-10 tracking-wide leading-relaxed">你估下咩黎😼💚🩷</h1>
+            <div class="envelope-wrapper w-full h-80 flex items-center justify-center cursor-pointer" onclick="openEnvelope()">
+                <div id="main-envelope" class="envelope w-80 h-52 rounded-b-lg">
+                    <div class="flap"></div>
+                    <div class="letter p-4 flex flex-col justify-between border border-brand-pinkLight">
+                        <div class="border border-dashed border-brand-pinkMedium h-full w-full p-2 flex flex-col items-center justify-center bg-white/60">
+                            <span class="font-display text-brand-pinkDark text-sm tracking-widest font-bold">INVITATION</span>
+                            <div class="w-8 h-px bg-brand-pinkMedium my-1.5"></div>
+                            <span class="text-[10px] text-brand-greenDark font-medium">✨ 生日快樂 ✨</span>
+                        </div>
+                    </div>
+                    <div class="pocket"></div>
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[10] transition-all duration-500">
+                        <div class="w-16 h-16 bg-brand-pinkDark rounded-full flex items-center justify-center shadow-lg border-2 border-brand-pinkMedium">
+                            <span class="text-white font-serif text-xl font-bold">💖</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="openEnvelope()" class="mt-8 px-6 py-2.5 bg-gradient-to-r from-brand-pinkDark to-brand-greenDark text-white rounded-full font-medium shadow-md hover:opacity-90 transition-all duration-300 transform hover:scale-105 active:scale-95">
+                <i class="fa-solid fa-envelope-open mr-2"></i> 拆開信封
+            </button>
+        </div>
+
+        <div id="content-section" class="hidden w-full max-w-2xl mx-auto space-y-10 py-6">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-brand-greenLight p-6 md:p-10 text-center relative overflow-hidden" id="invitation-card">
+                <h2 class="font-serif text-3xl text-brand-greenDark font-bold tracking-widest mb-1">Yolanda's Day</h2>
+                <p class="font-display text-xs tracking-widest text-brand-pinkDark mb-8 font-semibold">A DAY EXCLUSIVELY DESIGNED FOR YOU</p>
+                <div class="bg-brand-pinkLight/40 rounded-2xl p-6 border border-brand-pinkMedium/40 text-left space-y-4 shadow-inner">
+                    <p class="font-bold text-lg text-brand-textDark">Dear <span class="text-brand-pinkDark font-bold">Yolanda</span>,</p>
+                    <p class="text-base md:text-lg leading-relaxed font-medium text-brand-textDark italic">
+                        雖然正日我唔喺香港，但係我都想同你補祝😁 希望你踏入2字頭係難忘的😛 所有行程由我呢個p人為你悉心包辦！see u soon～
+                    </p>
+                    <p class="font-bold text-right text-lg text-brand-textDark">Love, <span class="text-brand-greenDark font-bold">Nicole</span></p>
+                </div>
+                <div class="mt-8 space-y-4 pt-5 border-t border-brand-pinkLight">
+                    <p class="font-bold text-brand-greenDark">📅 補祝好日子，由妳自由挑選：</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-3">
+                        <input type="date" id="selected-date" class="w-full sm:w-auto px-4 py-2 border-2 border-brand-greenMedium rounded-xl shadow-sm focus:outline-none focus:border-brand-pinkDark text-brand-greenDark text-center font-bold bg-brand-greenLight/50">
+                        <button onclick="sendDate()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-brand-greenDark to-emerald-700 text-white font-bold rounded-xl shadow hover:opacity-95 transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp"></i> <span>確認並發送</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-brand-pinkLight p-6 md:p-10 text-center relative overflow-hidden" id="game-card">
+                <h3 class="text-xl md:text-2xl font-bold text-brand-textDark mb-1">🎁 生日禮物抽獎</h3>
+                <p class="text-xs text-brand-pinkDark font-bold mb-6">只有一次抽獎機會！</p>
+                <div class="flex flex-col items-center justify-center space-y-6">
+                    <div class="relative w-80 h-80 flex items-center justify-center bg-transparent rounded-full select-none">
+                        <div class="absolute -top-1.5 z-30 transform drop-shadow-md"><svg width="32" height="42" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 42C16 42 32 24 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24 16 42 16 42Z" fill="#D17A8C"/><circle cx="16" cy="15" r="7" fill="#FFF0F2"/></svg></div>
+                        <div class="w-[290px] h-[290px] rounded-full border-[10px] border-brand-greenDark shadow-2xl relative bg-white flex items-center justify-center overflow-hidden">
+                            <canvas id="wheel-canvas" width="600" height="600" class="w-full h-full transition-transform duration-100 ease-out"></canvas>
+                        </div>
+                        <button id="spin-button" onclick="spinWheel()" class="absolute w-20 h-20 bg-gradient-to-br from-brand-pinkDark via-brand-pinkMedium to-brand-pinkDark text-white rounded-full font-bold shadow-[0_6px_12px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center z-20 border-4 border-white hover:scale-105 active:scale-95 transition-all">
+                            <span id="spin-btn-text" class="text-sm tracking-wider font-extrabold text-white drop-shadow">SPIN</span>
+                        </button>
+                    </div>
+                    <div id="draw-result-text" class="hidden text-center p-4 bg-brand-pinkLight/50 rounded-2xl border border-brand-pinkMedium max-w-sm w-full"><span class="text-xs text-brand-pinkDark font-bold">🎁 Yolanda 獲得：</span><span id="prize-name" class="text-2xl font-extrabold text-brand-pinkDark block"></span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="result-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl transform scale-95">
+            <h4 class="text-2xl font-bold text-brand-greenDark mb-2">恭喜 Yolanda！🎉</h4>
+            <p class="text-sm text-gray-600 mb-4">請截圖傳送給 Nicole 以領取這份禮物！</p>
+            <div class="bg-brand-greenLight py-4 px-6 rounded-2xl border border-brand-greenMedium mb-6">
+                <span id="modal-prize-name" class="text-2xl font-extrabold text-brand-pinkDark"></span>
+            </div>
+            <button onclick="closeModal()" class="w-full py-3 bg-gradient-to-r from-brand-pinkDark to-brand-greenDark text-white font-bold rounded-xl shadow-md hover:opacity-90">好的，收到！</button>
+        </div>
+    </div>
+
+    <script>
+        const PRIZES = [
+            { name: "價值 100 🌸", color: "#FFF0F2" },
+            { name: "秘密㊙️🤫", color: "#EAF4EC" },
+            { name: "價值 200 💸", color: "#FFF0F2" },
+            { name: "行程升級 🚀", color: "#EAF4EC" },
+            { name: "價值 500 💎", color: "#FFF0F2" },
+            { name: "搞鬼禮物 💀", color: "#EAF4EC" }
+        ];
+        
+        const STORAGE_KEY = 'yolanda_prize_v3';
+        let currentAngle = 0, isSpinning = false;
+        const canvas = document.getElementById('wheel-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawWheel() {
+            if (!canvas || !canvas.getContext) return;
+            const size = canvas.width, center = size / 2, radius = center - 20;
+            ctx.clearRect(0, 0, size, size);
+            ctx.save();
+            ctx.translate(center, center);
+            ctx.rotate(currentAngle);
+            const sliceAngle = (2 * Math.PI) / PRIZES.length;
+            PRIZES.forEach((p, i) => {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, radius, i * sliceAngle, (i + 1) * sliceAngle);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.strokeStyle = "#B6D7A8";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.save();
+                ctx.rotate(i * sliceAngle + sliceAngle / 2);
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#4F6F52";
+                ctx.font = 'bold 36px sans-serif'; 
+                ctx.fillText(p.name, radius / 1.6, 0);
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        function spinWheel() {
+            if (isSpinning || localStorage.getItem(STORAGE_KEY)) return;
+            isSpinning = true;
+            const prizeIndex = Math.floor(Math.random() * PRIZES.length);
+            const duration = 4000;
+            const start = performance.now();
+            function animate(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                currentAngle = eased * (5 * 2 * Math.PI + (3 * Math.PI / 2 - (prizeIndex * (2 * Math.PI / PRIZES.length) + (2 * Math.PI / PRIZES.length) / 2)));
+                drawWheel();
+                if (t < 1) requestAnimationFrame(animate);
+                else {
+                    isSpinning = false;
+                    localStorage.setItem(STORAGE_KEY, PRIZES[prizeIndex].name);
+                    showModal(PRIZES[prizeIndex].name);
+                    updateSpinUI();
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function updateSpinUI() {
+            const prize = localStorage.getItem(STORAGE_KEY);
+            if (prize) {
+                const btn = document.getElementById('spin-button');
+                document.getElementById('spin-btn-text').innerText = '已抽完';
+                document.getElementById('draw-result-text').classList.remove('hidden');
+                document.getElementById('prize-name').innerText = prize;
+                btn.classList.add('bg-gray-400', 'from-gray-400', 'to-gray-500', 'cursor-not-allowed');
+                btn.classList.remove('bg-gradient-to-br', 'from-brand-pinkDark', 'via-brand-pinkMedium', 'to-brand-pinkDark');
+            }
+        }
+
+        function showModal(name) {
+            document.getElementById('result-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('result-modal').classList.remove('opacity-0'), 10);
+            document.getElementById('modal-prize-name').innerText = name;
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+
+        function closeModal() { document.getElementById('result-modal').classList.add('hidden'); }
+        function openEnvelope() { 
+            document.getElementById('main-envelope').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('envelope-section').classList.add('hidden');
+                document.getElementById('content-section').classList.remove('hidden');
+                drawWheel();
+                updateSpinUI();
+            }, 1000);
+        }
+        function sendDate() {
+            const date = document.getElementById('selected-date').value;
+            if (date) window.open(`https://api.whatsapp.com/send?phone=85252998110&text=${encodeURIComponent('我選好日期啦：' + date)}`);
+            else alert("請先選擇一個日期！");
+        }
+
+        window.onload = () => { 
+            drawWheel(); 
+            updateSpinUI(); 
+        };
+    </script>
+</body>
+</html>
